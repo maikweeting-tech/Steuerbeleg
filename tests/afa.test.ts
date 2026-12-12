@@ -117,3 +117,17 @@ describe('AfA-Excel', () => {
     })
   }, 120000)
 })
+
+describe('AfA: Grundstücksanteil außerhalb 0–100 %', () => {
+  it('über 100 % oder negativ: Hinweis in „fehlt“, keine Tabelle', () => {
+    for (const p of [120, -5]) {
+      const r = rechneAfa(beispiel({ grundanteil_prozent: p }))
+      expect(r.fehlt).toContain('Grundstücksanteil zwischen 0 und 100 %')
+      expect(r.tabelle).toEqual([])
+    }
+  })
+  it('0 % und 100 % sind zulässig', () => {
+    expect(rechneAfa(beispiel({ grundanteil_prozent: 0 })).fehlt).toEqual([])
+    expect(rechneAfa(beispiel({ grundanteil_prozent: 100 })).fehlt).toEqual([])
+  })
+})

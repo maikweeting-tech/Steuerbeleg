@@ -74,6 +74,7 @@ export function rechneAfa(e: AfaEingabe): AfaErgebnis {
   const mitProzent = e.grundanteil_prozent !== null
   const mitBrw = !mitProzent && !!e.bodenrichtwert_ct && !!e.grundstueck_m2
   if (!mitProzent && !mitBrw) fehlt.push('Grundstücksanteil (% oder Bodenrichtwert und Fläche)')
+  if (mitProzent && (n(e.grundanteil_prozent) < 0 || n(e.grundanteil_prozent) > 100)) fehlt.push('Grundstücksanteil zwischen 0 und 100 %')
 
   const kaufnebenkosten_ct = n(e.grunderwerbsteuer_ct) + n(e.notar_ct) + n(e.grundbuch_ct) + n(e.makler_ct) + n(e.sonstige_nk_ct)
   const anschaffungskosten_ct = n(e.kaufpreis_ct) + kaufnebenkosten_ct
